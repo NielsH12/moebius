@@ -1,0 +1,28 @@
+Motor driver boards:
+
+    Bottom board:   Back motors     0x10
+    Top board:      Front motors    0x12
+    On all motors: CC = Forward
+    On all motors: Positive encoder = Forward
+
+
+     ___          ___
+    |   | board: |   |
+    | 1 |  0x12  | 2 |
+    |___|        |___|
+            ^
+            |
+            |
+     ___          ___
+    |   | board: |   |
+    | 1 |  0x10  | 2 |
+    |___|        |___|
+
+
+LABEL      WIRE COLOR   PCB LABEL
+N1          RED         MX-
+GND         BLACK       EX-
+C1          YELLOW      EXA
+C2          GREEN       EXB
+VCC         BLUE        EX+
+N2          WHITE       MX+

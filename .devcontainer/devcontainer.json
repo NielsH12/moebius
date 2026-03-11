@@ -1,0 +1,41 @@
+{
+    "name": "ROS 2 (Jazzy)",
+    "privileged": true,
+    "updateRemoteUserUID": true,
+    "remoteUser": "ubuntu",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "workspaceFolder": "/ws",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/ws,type=bind",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-vscode.cpptools-themes",
+                "twxs.cmake",
+                "donjayamanne.python-extension-pack",
+                "ms-iot.vscode-ros"
+            ]
+        }
+    },
+    "containerEnv": {
+        "DISPLAY": "unix:0",
+        "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST",
+        "ROS_DOMAIN_ID": "42"
+    },
+    "runArgs": [
+        "--net=host",
+        "--pid=host",
+        "--ipc=host",
+        "-e",
+        "DISPLAY=${env:DISPLAY}"
+    ],
+    "mounts": [
+        "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind,consistency=cached",
+        "source=/dev/dri,target=/dev/dri,type=bind,consistency=cached",
+        "source=/opt/data,target=/opt/data,type=bind,consistency=cached",
+        "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+    ],
+    "postCreateCommand": "sudo apt-get update && rosdep update && rosdep install --from-paths . --ignore-src -y"
+}
